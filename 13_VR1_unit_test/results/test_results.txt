@@ -1,0 +1,155 @@
+test_confirmation_mismatch (tests.test_vr1.InputTests.test_confirmation_mismatch)
+TC09 | US10 | Từ chối xác nhận mật khẩu khác nhau. ... ok
+test_email_invalid_formats (tests.test_vr1.InputTests.test_email_invalid_formats)
+TC02 | US10 | Từ chối các email sai định dạng. ... ok
+test_email_length_64 (tests.test_vr1.InputTests.test_email_length_64)
+TC03 | US10 | Chấp nhận email đúng 64 ký tự. ... ok
+test_email_length_65 (tests.test_vr1.InputTests.test_email_length_65)
+TC04 | US10 | Từ chối email 65 ký tự. ... ok
+test_email_normalized (tests.test_vr1.InputTests.test_email_normalized)
+TC01 | US10 | Bỏ khoảng trắng và chuyển email sang chữ thường. ... ok
+test_malformed_hash (tests.test_vr1.InputTests.test_malformed_hash)
+TC12 | US01 | Giá trị băm sai định dạng không xác thực được. ... ok
+test_name_boundaries (tests.test_vr1.InputTests.test_name_boundaries)
+TC05 | US10 | Chấp nhận họ tên 1 và 120 ký tự sau chuẩn hóa. ... ok
+test_name_invalid (tests.test_vr1.InputTests.test_name_invalid)
+TC06 | US10 | Từ chối họ tên rỗng, 121 ký tự và sai kiểu. ... ok
+test_password_eight_characters (tests.test_vr1.InputTests.test_password_eight_characters)
+TC07 | US10 | Chấp nhận mật khẩu đúng 8 ký tự. ... ok
+test_password_round_trip (tests.test_vr1.InputTests.test_password_round_trip)
+TC10 | US01 US03 | Giá trị băm xác minh đúng và từ chối mật khẩu sai. ... ok
+test_random_salts (tests.test_vr1.InputTests.test_random_salts)
+TC11 | US03 | Cùng mật khẩu tạo hai giá trị băm khác nhau. ... ok
+test_short_password (tests.test_vr1.InputTests.test_short_password)
+TC08 | US10 | Từ chối mật khẩu dưới 8 ký tự hoặc sai kiểu. ... ok
+test_admin_creates_staff (tests.test_vr1.ServiceTests.test_admin_creates_staff)
+TC34 | US03 | Admin tạo được tài khoản Staff. ... ok
+test_admin_lists_accounts (tests.test_vr1.ServiceTests.test_admin_lists_accounts)
+TC30 | US02 | Admin xem danh sách không chứa password_hash. ... ok
+test_admin_permission_set (tests.test_vr1.ServiceTests.test_admin_permission_set)
+TC26 | US06 | Admin có đúng 19 quyền trong thiết kế. ... ok
+test_admin_report_all (tests.test_vr1.ServiceTests.test_admin_report_all)
+TC62 | US08 | Admin xem được báo cáo toàn cửa hàng. ... ok
+test_admin_updates_user (tests.test_vr1.ServiceTests.test_admin_updates_user)
+TC37 | US03 | Admin sửa họ tên tài khoản. ... ok
+test_bootstrap_once (tests.test_vr1.ServiceTests.test_bootstrap_once)
+TC71 | US03 | Khởi tạo Admin đầu tiên đúng và từ chối chạy lại. ... ok
+test_combined_access_failure_atomic (tests.test_vr1.ServiceTests.test_combined_access_failure_atomic)
+TC48 | US04 US05 | Yêu cầu hạ vai trò và khóa Admin cuối cùng không ghi một phần. ... ok
+test_concurrent_admin_protection (tests.test_vr1.ServiceTests.test_concurrent_admin_protection)
+TC70 | US04 US05 | Hai Admin tự khóa đồng thời vẫn còn một Admin hoạt động. ... ok
+test_contract_invalid_customer (tests.test_vr1.ServiceTests.test_contract_invalid_customer)
+TC58 | US12 | Hợp đồng từ chối liên kết Staff hoặc tài khoản không tồn tại. ... ok
+test_contracts_filtered_by_session (tests.test_vr1.ServiceTests.test_contracts_filtered_by_session)
+TC54 | US12 | Danh sách hợp đồng chỉ chứa dữ liệu của Customer trong phiên. ... ok
+test_customer_cannot_create_contract (tests.test_vr1.ServiceTests.test_customer_cannot_create_contract)
+TC56 | US12 US07 | Customer chỉ đọc, gọi tạo hợp đồng bị từ chối. ... ok
+test_customer_cannot_list_accounts (tests.test_vr1.ServiceTests.test_customer_cannot_list_accounts)
+TC33 | US02 US07 | Customer không được xem danh sách tài khoản. ... ok
+test_customer_catalog (tests.test_vr1.ServiceTests.test_customer_catalog)
+TC64 | US11 | Customer tra cứu danh mục xe dành cho khách. ... ok
+test_customer_permission_set (tests.test_vr1.ServiceTests.test_customer_permission_set)
+TC28 | US06 | Customer có đúng 4 quyền trong thiết kế. ... ok
+test_customer_report_denied (tests.test_vr1.ServiceTests.test_customer_report_denied)
+TC63 | US08 | Customer bị từ chối xem báo cáo nhân viên. ... ok
+test_duplicate_email (tests.test_vr1.ServiceTests.test_duplicate_email)
+TC15 | US10 | Email trùng sau chuẩn hóa bị từ chối, số tài khoản giữ nguyên. ... ok
+test_duplicate_role_permission_constraint (tests.test_vr1.ServiceTests.test_duplicate_role_permission_constraint)
+TC67 | US07 | Khóa chính ghép ngăn gán trùng quyền cho vai trò. ... ok
+test_failure_before_insert (tests.test_vr1.ServiceTests.test_failure_before_insert)
+TC72 | US10 | Lỗi xử lý mật khẩu không để lại tài khoản dở dang. ... ok
+test_invalid_email_login (tests.test_vr1.ServiceTests.test_invalid_email_login)
+TC22 | US01 | Email đăng nhập sai định dạng trả lỗi xác thực. ... ok
+test_invalid_registration_no_insert (tests.test_vr1.ServiceTests.test_invalid_registration_no_insert)
+TC16 | US10 | Đăng ký sai dữ liệu không tạo bản ghi. ... ok
+test_invalid_role (tests.test_vr1.ServiceTests.test_invalid_role)
+TC36 | US03 US04 | Từ chối mã vai trò không tồn tại và sai kiểu. ... ok
+test_invalid_session (tests.test_vr1.ServiceTests.test_invalid_session)
+TC25 | US07 | Token giả bị từ chối trước khi truy cập tài khoản. ... ok
+test_last_admin_cannot_be_demoted (tests.test_vr1.ServiceTests.test_last_admin_cannot_be_demoted)
+TC45 | US04 US07 | Không đổi vai trò của Admin hoạt động cuối cùng. ... ok
+test_last_admin_cannot_be_locked (tests.test_vr1.ServiceTests.test_last_admin_cannot_be_locked)
+TC44 | US05 US07 | Giữ ít nhất một Admin hoạt động khi khóa. ... ok
+test_lock_one_of_two_admins (tests.test_vr1.ServiceTests.test_lock_one_of_two_admins)
+TC46 | US05 | Cho phép khóa một Admin khi còn Admin hoạt động khác. ... ok
+test_lock_revokes_current_session (tests.test_vr1.ServiceTests.test_lock_revokes_current_session)
+TC41 | US05 | Khóa tài khoản làm phiên hiện tại bị từ chối. ... ok
+test_locked_login (tests.test_vr1.ServiceTests.test_locked_login)
+TC21 | US01 US05 | Tài khoản bị khóa không đăng nhập được. ... ok
+test_login_all_roles (tests.test_vr1.ServiceTests.test_login_all_roles)
+TC18 | US01 | Ba vai trò đăng nhập đúng và được cấp phiên. ... ok
+test_logout_revokes_token (tests.test_vr1.ServiceTests.test_logout_revokes_token)
+TC23 | US09 | Đăng xuất khiến phiên cũ bị từ chối. ... ok
+test_logout_twice (tests.test_vr1.ServiceTests.test_logout_twice)
+TC24 | US09 | Đăng xuất lặp lại không gây lỗi. ... ok
+test_missing_user_rollback (tests.test_vr1.ServiceTests.test_missing_user_rollback)
+TC47 | US04 | Tài khoản không tồn tại trả lỗi và giao dịch được rollback. ... ok
+test_other_contracts_denied (tests.test_vr1.ServiceTests.test_other_contracts_denied)
+TC55 | US12 | Customer không xem được hợp đồng của người khác. ... ok
+test_permission_revocation_immediate (tests.test_vr1.ServiceTests.test_permission_revocation_immediate)
+TC65 | US06 US07 | Thay đổi tập quyền có hiệu lực ngay ở yêu cầu tiếp theo. ... ok
+test_profile_cannot_change_role (tests.test_vr1.ServiceTests.test_profile_cannot_change_role)
+TC52 | US11 | Gửi vai trò hoặc trạng thái qua hồ sơ bị từ chối toàn bộ. ... ok
+test_profile_other_denied (tests.test_vr1.ServiceTests.test_profile_other_denied)
+TC50 | US11 | Đổi mã chủ hồ sơ không xem được dữ liệu người khác. ... ok
+test_profile_own (tests.test_vr1.ServiceTests.test_profile_own)
+TC49 | US11 | Customer xem đúng hồ sơ của mình. ... ok
+test_profile_update_name (tests.test_vr1.ServiceTests.test_profile_update_name)
+TC51 | US11 | Customer sửa được họ tên của mình. ... ok
+test_register_ignores_role_input (tests.test_vr1.ServiceTests.test_register_ignores_role_input)
+TC14 | US10 | Gửi role_id Admin vẫn tạo vai trò Customer. ... ok
+test_register_success (tests.test_vr1.ServiceTests.test_register_success)
+TC13 | US10 | Đăng ký tạo Customer hoạt động và lưu mật khẩu băm. ... ok
+test_register_without_contract (tests.test_vr1.ServiceTests.test_register_without_contract)
+TC17 | US10 US12 | Khách chưa có hợp đồng vẫn đăng ký và nhận danh sách rỗng. ... ok
+test_revoked_permission_survives_reopen (tests.test_vr1.ServiceTests.test_revoked_permission_survives_reopen)
+TC73 | US06 US07 | Mở lại database giữ nguyên quyền đã thu hồi. ... ok
+test_role_change_immediate (tests.test_vr1.ServiceTests.test_role_change_immediate)
+TC39 | US04 | Quyền mới có hiệu lực ở yêu cầu tiếp theo với cùng token. ... ok
+test_search_account (tests.test_vr1.ServiceTests.test_search_account)
+TC31 | US02 | Tìm tài khoản theo tên đăng nhập. ... ok
+test_simultaneous_duplicate_registration (tests.test_vr1.ServiceTests.test_simultaneous_duplicate_registration)
+TC69 | US10 | Hai kết nối đăng ký cùng email chỉ tạo một tài khoản. ... ok
+test_sql_input_is_data (tests.test_vr1.ServiceTests.test_sql_input_is_data)
+TC66 | US02 | Chuỗi tìm kiếm có ký tự SQL được xử lý như dữ liệu. ... ok
+test_staff_cannot_assign_role (tests.test_vr1.ServiceTests.test_staff_cannot_assign_role)
+TC40 | US04 | Staff không tự nâng vai trò Admin. ... ok
+test_staff_cannot_list_accounts (tests.test_vr1.ServiceTests.test_staff_cannot_list_accounts)
+TC32 | US02 US07 | Staff gọi trực tiếp chức năng quản lý bị từ chối. ... ok
+test_staff_cannot_update_user (tests.test_vr1.ServiceTests.test_staff_cannot_update_user)
+TC38 | US03 | Staff không được sửa tài khoản người dùng. ... ok
+test_staff_creates_linked_contract (tests.test_vr1.ServiceTests.test_staff_creates_linked_contract)
+TC57 | US07 US12 | Staff lập hợp đồng liên kết tài khoản Customer. ... ok
+test_staff_permission_set (tests.test_vr1.ServiceTests.test_staff_permission_set)
+TC27 | US06 | Staff có đúng 5 quyền trong thiết kế. ... ok
+test_staff_report_all_denied (tests.test_vr1.ServiceTests.test_staff_report_all_denied)
+TC61 | US08 | Staff không có quyền báo cáo toàn cửa hàng. ... ok
+test_staff_report_other_denied (tests.test_vr1.ServiceTests.test_staff_report_other_denied)
+TC60 | US08 | Đổi mã nhân viên không mở rộng quyền báo cáo cá nhân. ... ok
+test_staff_report_own (tests.test_vr1.ServiceTests.test_staff_report_own)
+TC59 | US08 | Staff chỉ nhận báo cáo gắn với tài khoản của mình. ... ok
+test_unauthorized_create (tests.test_vr1.ServiceTests.test_unauthorized_create)
+TC35 | US03 US07 | Staff và Customer không được tạo tài khoản quản trị. ... ok
+test_unknown_login (tests.test_vr1.ServiceTests.test_unknown_login)
+TC20 | US01 | Email chưa tồn tại bị từ chối. ... ok
+test_unknown_permission_denied (tests.test_vr1.ServiceTests.test_unknown_permission_denied)
+TC29 | US07 | Mã quyền không tồn tại bị từ chối. ... ok
+test_unlock_allows_new_login (tests.test_vr1.ServiceTests.test_unlock_allows_new_login)
+TC42 | US05 | Mở khóa cho phép đăng nhập lại. ... ok
+test_unlock_does_not_restore_old_session (tests.test_vr1.ServiceTests.test_unlock_does_not_restore_old_session)
+TC43 | US05 | Mở khóa vẫn cần đăng nhập lại sau khi phiên đã bị thu hồi. ... ok
+test_update_other_profile_denied (tests.test_vr1.ServiceTests.test_update_other_profile_denied)
+TC53 | US11 | Customer không sửa được họ tên tài khoản khác. ... ok
+test_user_role_foreign_key (tests.test_vr1.ServiceTests.test_user_role_foreign_key)
+TC68 | US04 | Khóa ngoại từ chối vai trò không tồn tại. ... ok
+test_wrong_password (tests.test_vr1.ServiceTests.test_wrong_password)
+TC19 | US01 | Sai mật khẩu bị từ chối và không tạo phiên. ... ok
+test_admin_creation_and_customer_scope (tests.test_web.WebTests.test_admin_creation_and_customer_scope) ... ok
+test_customer_registration_and_escaping (tests.test_web.WebTests.test_customer_registration_and_escaping) ... ok
+test_post_requires_csrf (tests.test_web.WebTests.test_post_requires_csrf) ... ok
+test_staff_cannot_open_admin_page (tests.test_web.WebTests.test_staff_cannot_open_admin_page) ... ok
+
+----------------------------------------------------------------------
+Ran 77 tests in 3.458s
+
+OK

@@ -1,0 +1,35 @@
+# Release Notes – Nhóm 13 VR1
+
+## Thông tin nhóm và đóng góp
+
+Bảng dưới đây ghi **phân công và tỷ lệ trong báo cáo giữa kỳ**, chưa phải xác nhận đóng góp thực tế của giai đoạn cuối kỳ. Nhóm cần đối chiếu lại công việc và chốt tỷ lệ cuối kỳ trước khi nộp.
+
+| Thành viên | Công việc ghi trong báo cáo giữa kỳ | Tỷ lệ giữa kỳ |
+| --- | --- | ---: |
+| Nguyễn Hoàng Việt | Tổng quan, phạm vi, cơ sở lý thuyết | 25% |
+| Lê Hữu Tiến | Phân tích nghiệp vụ, quyền Admin/Staff, đặc tả chức năng | 25% |
+| Trương Công Hào Vấn | UML, luồng xử lý | 25% |
+| Đỗ Thành Danh | CSDL, ERD, khóa, ràng buộc, kiến trúc | 5% |
+| Đăng Công Hoài Linh | Chức năng Admin | 10% |
+| Hồ Sĩ Quân | Chức năng Staff, đánh giá và báo cáo | 10% |
+
+## Phiên bản cuối kỳ
+
+Phần nghiệp vụ Python và SQLite kế thừa từ bài kiểm thử giữa kỳ. Bản này thêm giao diện web cục bộ bằng thư viện chuẩn Python. Admin có thể xem/tìm, tạo, sửa họ tên, đổi vai trò và khóa/mở khóa tài khoản. Staff xem xe, danh sách Customer, lập hợp đồng liên kết Customer và xem báo cáo cá nhân. Customer đăng ký, xem danh mục xe, xem/sửa họ tên và xem hợp đồng của mình. Mọi thao tác dữ liệu đi qua `VR1Service` để kiểm tra quyền. Mật khẩu được băm PBKDF2-HMAC-SHA256 với salt ngẫu nhiên. Giao diện thoát nội dung HTML, dùng cookie HttpOnly/SameSite và mã CSRF cho biểu mẫu sau đăng nhập. Máy chủ chỉ lắng nghe `127.0.0.1`.
+
+Các dữ liệu xe, báo cáo và hợp đồng chi tiết do phân hệ khác cung cấp hoặc được nhập qua bản demo. Bản này tập trung vào VR1 và không trình bày các quyền chưa có nghiệp vụ tương ứng như chức năng đã hoàn thành.
+
+## Cài đặt và chạy
+
+1. Cài Python 3.10 trở lên. Không cần cài thư viện ngoài.
+2. Mở Terminal tại thư mục `13_VR1_unit_test`.
+3. Chạy `python3 web.py --init-admin`. Nhập email, họ tên và mật khẩu ít nhất 8 ký tự cho Admin đầu tiên. Mỗi CSDL chỉ cho phép bước này một lần.
+4. Chạy `python3 web.py` rồi mở `http://127.0.0.1:8000`.
+5. Đăng nhập bằng Admin vừa tạo. Dùng giao diện để tạo Staff, hoặc tự đăng ký Customer.
+6. Chạy `python3 run_tests.py` để kiểm thử và cập nhật `results/test_results.json`, `results/test_results.txt` cùng báo cáo HTML.
+
+Trên Windows, dùng `py` thay `python3`. Dữ liệu chạy thật được lưu trong `13_VR1_unit_test/data/vr1.sqlite3`. Để trình bày nhanh không tạo dữ liệu lâu dài, chạy `python3 demo.py`.
+
+## Kết quả và việc cần xác nhận
+
+Lần kiểm thử ngày 10/12/2026 trên môi trường hiện tại chạy **77 test methods, 0 failure, 0 error**. Chi tiết môi trường và thời điểm chính xác nằm trong `results/test_results.json`. Nhóm cần xác nhận tỷ lệ đóng góp cuối kỳ và trưởng nhóm cần cập nhật link GitHub vào biểu mẫu do cô cung cấp. Việc nộp biểu mẫu là một bước riêng sau khi kiểm tra repository công khai.

@@ -1,0 +1,476 @@
+{
+  "generated_at": "2026-12-10T20:05:20.316430+07:00",
+  "python": "3.12.16",
+  "platform": "macOS-15.7.3-arm64-arm-64bit",
+  "command": "python3 run_tests.py",
+  "total": 77,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "duration_seconds": 3.483,
+  "cases": [
+    {
+      "test": "tests.test_vr1.InputTests.test_confirmation_mismatch",
+      "description": "TC09 | US10 | Từ chối xác nhận mật khẩu khác nhau.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.InputTests.test_email_invalid_formats",
+      "description": "TC02 | US10 | Từ chối các email sai định dạng.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.InputTests.test_email_length_64",
+      "description": "TC03 | US10 | Chấp nhận email đúng 64 ký tự.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.InputTests.test_email_length_65",
+      "description": "TC04 | US10 | Từ chối email 65 ký tự.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.InputTests.test_email_normalized",
+      "description": "TC01 | US10 | Bỏ khoảng trắng và chuyển email sang chữ thường.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.InputTests.test_malformed_hash",
+      "description": "TC12 | US01 | Giá trị băm sai định dạng không xác thực được.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.InputTests.test_name_boundaries",
+      "description": "TC05 | US10 | Chấp nhận họ tên 1 và 120 ký tự sau chuẩn hóa.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.InputTests.test_name_invalid",
+      "description": "TC06 | US10 | Từ chối họ tên rỗng, 121 ký tự và sai kiểu.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.InputTests.test_password_eight_characters",
+      "description": "TC07 | US10 | Chấp nhận mật khẩu đúng 8 ký tự.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.InputTests.test_password_round_trip",
+      "description": "TC10 | US01 US03 | Giá trị băm xác minh đúng và từ chối mật khẩu sai.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.InputTests.test_random_salts",
+      "description": "TC11 | US03 | Cùng mật khẩu tạo hai giá trị băm khác nhau.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.InputTests.test_short_password",
+      "description": "TC08 | US10 | Từ chối mật khẩu dưới 8 ký tự hoặc sai kiểu.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_admin_creates_staff",
+      "description": "TC34 | US03 | Admin tạo được tài khoản Staff.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_admin_lists_accounts",
+      "description": "TC30 | US02 | Admin xem danh sách không chứa password_hash.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_admin_permission_set",
+      "description": "TC26 | US06 | Admin có đúng 19 quyền trong thiết kế.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_admin_report_all",
+      "description": "TC62 | US08 | Admin xem được báo cáo toàn cửa hàng.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_admin_updates_user",
+      "description": "TC37 | US03 | Admin sửa họ tên tài khoản.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_bootstrap_once",
+      "description": "TC71 | US03 | Khởi tạo Admin đầu tiên đúng và từ chối chạy lại.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_combined_access_failure_atomic",
+      "description": "TC48 | US04 US05 | Yêu cầu hạ vai trò và khóa Admin cuối cùng không ghi một phần.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_concurrent_admin_protection",
+      "description": "TC70 | US04 US05 | Hai Admin tự khóa đồng thời vẫn còn một Admin hoạt động.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_contract_invalid_customer",
+      "description": "TC58 | US12 | Hợp đồng từ chối liên kết Staff hoặc tài khoản không tồn tại.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_contracts_filtered_by_session",
+      "description": "TC54 | US12 | Danh sách hợp đồng chỉ chứa dữ liệu của Customer trong phiên.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_customer_cannot_create_contract",
+      "description": "TC56 | US12 US07 | Customer chỉ đọc, gọi tạo hợp đồng bị từ chối.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_customer_cannot_list_accounts",
+      "description": "TC33 | US02 US07 | Customer không được xem danh sách tài khoản.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_customer_catalog",
+      "description": "TC64 | US11 | Customer tra cứu danh mục xe dành cho khách.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_customer_permission_set",
+      "description": "TC28 | US06 | Customer có đúng 4 quyền trong thiết kế.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_customer_report_denied",
+      "description": "TC63 | US08 | Customer bị từ chối xem báo cáo nhân viên.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_duplicate_email",
+      "description": "TC15 | US10 | Email trùng sau chuẩn hóa bị từ chối, số tài khoản giữ nguyên.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_duplicate_role_permission_constraint",
+      "description": "TC67 | US07 | Khóa chính ghép ngăn gán trùng quyền cho vai trò.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_failure_before_insert",
+      "description": "TC72 | US10 | Lỗi xử lý mật khẩu không để lại tài khoản dở dang.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_invalid_email_login",
+      "description": "TC22 | US01 | Email đăng nhập sai định dạng trả lỗi xác thực.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_invalid_registration_no_insert",
+      "description": "TC16 | US10 | Đăng ký sai dữ liệu không tạo bản ghi.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_invalid_role",
+      "description": "TC36 | US03 US04 | Từ chối mã vai trò không tồn tại và sai kiểu.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_invalid_session",
+      "description": "TC25 | US07 | Token giả bị từ chối trước khi truy cập tài khoản.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_last_admin_cannot_be_demoted",
+      "description": "TC45 | US04 US07 | Không đổi vai trò của Admin hoạt động cuối cùng.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_last_admin_cannot_be_locked",
+      "description": "TC44 | US05 US07 | Giữ ít nhất một Admin hoạt động khi khóa.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_lock_one_of_two_admins",
+      "description": "TC46 | US05 | Cho phép khóa một Admin khi còn Admin hoạt động khác.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_lock_revokes_current_session",
+      "description": "TC41 | US05 | Khóa tài khoản làm phiên hiện tại bị từ chối.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_locked_login",
+      "description": "TC21 | US01 US05 | Tài khoản bị khóa không đăng nhập được.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_login_all_roles",
+      "description": "TC18 | US01 | Ba vai trò đăng nhập đúng và được cấp phiên.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_logout_revokes_token",
+      "description": "TC23 | US09 | Đăng xuất khiến phiên cũ bị từ chối.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_logout_twice",
+      "description": "TC24 | US09 | Đăng xuất lặp lại không gây lỗi.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_missing_user_rollback",
+      "description": "TC47 | US04 | Tài khoản không tồn tại trả lỗi và giao dịch được rollback.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_other_contracts_denied",
+      "description": "TC55 | US12 | Customer không xem được hợp đồng của người khác.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_permission_revocation_immediate",
+      "description": "TC65 | US06 US07 | Thay đổi tập quyền có hiệu lực ngay ở yêu cầu tiếp theo.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_profile_cannot_change_role",
+      "description": "TC52 | US11 | Gửi vai trò hoặc trạng thái qua hồ sơ bị từ chối toàn bộ.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_profile_other_denied",
+      "description": "TC50 | US11 | Đổi mã chủ hồ sơ không xem được dữ liệu người khác.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_profile_own",
+      "description": "TC49 | US11 | Customer xem đúng hồ sơ của mình.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_profile_update_name",
+      "description": "TC51 | US11 | Customer sửa được họ tên của mình.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_register_ignores_role_input",
+      "description": "TC14 | US10 | Gửi role_id Admin vẫn tạo vai trò Customer.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_register_success",
+      "description": "TC13 | US10 | Đăng ký tạo Customer hoạt động và lưu mật khẩu băm.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_register_without_contract",
+      "description": "TC17 | US10 US12 | Khách chưa có hợp đồng vẫn đăng ký và nhận danh sách rỗng.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_revoked_permission_survives_reopen",
+      "description": "TC73 | US06 US07 | Mở lại database giữ nguyên quyền đã thu hồi.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_role_change_immediate",
+      "description": "TC39 | US04 | Quyền mới có hiệu lực ở yêu cầu tiếp theo với cùng token.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_search_account",
+      "description": "TC31 | US02 | Tìm tài khoản theo tên đăng nhập.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_simultaneous_duplicate_registration",
+      "description": "TC69 | US10 | Hai kết nối đăng ký cùng email chỉ tạo một tài khoản.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_sql_input_is_data",
+      "description": "TC66 | US02 | Chuỗi tìm kiếm có ký tự SQL được xử lý như dữ liệu.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_staff_cannot_assign_role",
+      "description": "TC40 | US04 | Staff không tự nâng vai trò Admin.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_staff_cannot_list_accounts",
+      "description": "TC32 | US02 US07 | Staff gọi trực tiếp chức năng quản lý bị từ chối.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_staff_cannot_update_user",
+      "description": "TC38 | US03 | Staff không được sửa tài khoản người dùng.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_staff_creates_linked_contract",
+      "description": "TC57 | US07 US12 | Staff lập hợp đồng liên kết tài khoản Customer.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_staff_permission_set",
+      "description": "TC27 | US06 | Staff có đúng 5 quyền trong thiết kế.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_staff_report_all_denied",
+      "description": "TC61 | US08 | Staff không có quyền báo cáo toàn cửa hàng.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_staff_report_other_denied",
+      "description": "TC60 | US08 | Đổi mã nhân viên không mở rộng quyền báo cáo cá nhân.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_staff_report_own",
+      "description": "TC59 | US08 | Staff chỉ nhận báo cáo gắn với tài khoản của mình.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_unauthorized_create",
+      "description": "TC35 | US03 US07 | Staff và Customer không được tạo tài khoản quản trị.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_unknown_login",
+      "description": "TC20 | US01 | Email chưa tồn tại bị từ chối.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_unknown_permission_denied",
+      "description": "TC29 | US07 | Mã quyền không tồn tại bị từ chối.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_unlock_allows_new_login",
+      "description": "TC42 | US05 | Mở khóa cho phép đăng nhập lại.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_unlock_does_not_restore_old_session",
+      "description": "TC43 | US05 | Mở khóa vẫn cần đăng nhập lại sau khi phiên đã bị thu hồi.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_update_other_profile_denied",
+      "description": "TC53 | US11 | Customer không sửa được họ tên tài khoản khác.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_user_role_foreign_key",
+      "description": "TC68 | US04 | Khóa ngoại từ chối vai trò không tồn tại.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_vr1.ServiceTests.test_wrong_password",
+      "description": "TC19 | US01 | Sai mật khẩu bị từ chối và không tạo phiên.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_web.WebTests.test_admin_creation_and_customer_scope",
+      "description": "",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_web.WebTests.test_customer_registration_and_escaping",
+      "description": "",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_web.WebTests.test_post_requires_csrf",
+      "description": "",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_web.WebTests.test_staff_cannot_open_admin_page",
+      "description": "",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}
