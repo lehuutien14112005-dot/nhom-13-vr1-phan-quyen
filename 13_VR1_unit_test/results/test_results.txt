@@ -150,6 +150,6 @@ test_post_requires_csrf (tests.test_web.WebTests.test_post_requires_csrf) ... ok
 test_staff_cannot_open_admin_page (tests.test_web.WebTests.test_staff_cannot_open_admin_page) ... ok
 
 ----------------------------------------------------------------------
-Ran 77 tests in 3.458s
+Ran 77 tests in 3.475s
 
 OK

@@ -5,3 +5,4 @@ __pycache__/
 .venv/
 AGENTS.md
 *.zip
+/bao_cao_cuoi_ky_anh/
