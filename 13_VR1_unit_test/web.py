@@ -19,8 +19,9 @@ def clean(value):
     return escape(str(value), quote=True)
 
 
-def field(name, label, kind='text', value=''):
-    return f'<label>{clean(label)}<input name="{clean(name)}" type="{kind}" value="{clean(value)}" required></label>'
+def field(name, label, kind='text', value='', required=True):
+    required_attr = ' required' if required else ''
+    return f'<label>{clean(label)}<input name="{clean(name)}" type="{kind}" value="{clean(value)}"{required_attr}></label>'
 
 
 def page(title, body, links=''):
@@ -111,7 +112,7 @@ def make_handler(database):
                         search = parse_qs(parsed.query).get('search', [''])[0]
                         users = app.list_users(token, search)
                         rows = ''.join(f'<tr><td>{u["id_user"]}</td><td>{clean(u["username"])}</td><td>{clean(u["full_name"])}</td><td>{u["role_id"]}</td><td>{"Hoạt động" if u["is_active"] else "Khóa"}</td></tr>' for u in users)
-                        body = f'<form method="get" action="/users">{field("search","Tìm email",value=search)}<button>Tìm</button></form><section><table><tr><th>ID</th><th>Email</th><th>Họ tên</th><th>Vai trò</th><th>Trạng thái</th></tr>{rows}</table></section>'
+                        body = f'<form method="get" action="/users">{field("search","Tìm email",value=search,required=False)}<button>Tìm</button></form><section><table><tr><th>ID</th><th>Email</th><th>Họ tên</th><th>Vai trò</th><th>Trạng thái</th></tr>{rows}</table></section>'
                         body += f'<h2>Tạo tài khoản</h2><form class="card" method="post" action="/user-new">{self.hidden(token)}{field("full_name","Họ tên")}{field("email","Email","email")}{field("password","Mật khẩu","password")}<label>Vai trò<select name="role_id"><option value="2">Staff</option><option value="3">Customer</option><option value="1">Admin</option></select></label><button>Tạo</button></form>'
                         body += f'<h2>Sửa họ tên</h2><form class="card" method="post" action="/user-update">{self.hidden(token)}{field("user_id","ID tài khoản","number")}{field("full_name","Họ tên mới")}<button>Lưu</button></form>'
                         body += f'<h2>Đổi vai trò hoặc trạng thái</h2><form class="card" method="post" action="/access">{self.hidden(token)}{field("user_id","ID tài khoản","number")}<label>Vai trò<select name="role_id"><option value="">Giữ nguyên</option><option value="1">Admin</option><option value="2">Staff</option><option value="3">Customer</option></select></label><label>Trạng thái<select name="is_active"><option value="">Giữ nguyên</option><option value="1">Hoạt động</option><option value="0">Khóa</option></select></label><button>Cập nhật</button></form>'
@@ -156,7 +157,7 @@ def make_handler(database):
                     new_token = app.login(form.get('email'), form.get('password'))
                     return self.redirect('/', f'vr1_session={new_token}; HttpOnly; SameSite=Strict; Path=/')
                 if not token or not hmac.compare_digest(form.get('csrf', ''), self.csrf(token)):
-                    raise AuthorizationError('Biểu mẫu không hợp lệ.')
+                    raise ValidationError('Biểu mẫu không hợp lệ.')
                 if path == '/logout':
                     app.logout(token)
                     return self.redirect('/login', 'vr1_session=; Max-Age=0; HttpOnly; SameSite=Strict; Path=/')
@@ -178,7 +179,9 @@ def make_handler(database):
                     app.create_contract(token, int(form.get('customer_id', '0')), form.get('description'))
                     return self.redirect('/contract-new')
                 return self.send_page('Không tìm thấy', '<p>Đường dẫn không tồn tại.</p>', 404, token)
-            except (ValidationError, ValueError, TypeError, UnicodeError, AuthenticationError, AuthorizationError) as error:
+            except AuthorizationError as error:
+                return self.send_page('Không có quyền', f'<p class="error">{clean(error)}</p>', 403, token)
+            except (ValidationError, ValueError, TypeError, UnicodeError, AuthenticationError) as error:
                 return self.send_page('Không thể thực hiện', f'<p class="error">{clean(error)}</p><p><a href="/">Về trang chủ</a></p>', 400, token)
             finally:
                 app.close()

@@ -32,4 +32,4 @@ Trên Windows, dùng `py` thay `python3`. Dữ liệu chạy thật được lư
 
 ## Kết quả và việc cần xác nhận
 
-Lần kiểm thử ngày 10/12/2026 trên môi trường hiện tại chạy **77 test methods, 0 failure, 0 error**. Chi tiết môi trường và thời điểm chính xác nằm trong `results/test_results.json`. Nhóm cần xác nhận tỷ lệ đóng góp cuối kỳ và trưởng nhóm cần cập nhật link GitHub vào biểu mẫu do cô cung cấp. Việc nộp biểu mẫu là một bước riêng sau khi kiểm tra repository công khai.
+Lần kiểm thử mới nhất trên máy ghi nhận **81 test methods, 0 failure, 0 error** gồm 73 ca nghiệp vụ/đầu vào và 8 ca HTTP. Thời điểm, môi trường và kết quả từng ca nằm trong `results/test_results.json`. Nhóm cần xác nhận tỷ lệ đóng góp cuối kỳ và trưởng nhóm cần cập nhật link GitHub vào biểu mẫu do cô cung cấp. Việc nộp biểu mẫu là một bước riêng sau khi kiểm tra repository công khai.

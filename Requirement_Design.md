@@ -85,4 +85,4 @@ erDiagram
 
 ## 6. Truy vết kiểm thử
 
-Bộ 73 ca gốc `tests/test_vr1.py` liên kết mã TC01–TC73 với US01–US12. Bốn ca HTTP trong `tests/test_web.py` xác minh đăng ký không tự gán Admin, chặn trang Admin với Staff, chống gửi biểu mẫu thiếu CSRF và luồng tạo tài khoản qua web. Kết quả chạy được lưu trong `results/test_results.json` và `results/test_results.txt`.
+Bộ 73 ca gốc `tests/test_vr1.py` liên kết mã TC01–TC73 với US01–US12. Tám ca HTTP trong `tests/test_web.py` kiểm tra đăng ký, truy cập trực tiếp URL, CSRF, tạo tài khoản, lập hợp đồng đúng phạm vi, đổi vai trò, khóa/mở khóa và đăng xuất. Đây là kiểm thử tích hợp giao diện, lớp nghiệp vụ và SQLite; `InputTests` mới là kiểm thử đơn vị thuần của các hàm đầu vào. Kết quả chạy thực tế được lưu trong `results/test_results.json` và `results/test_results.txt`.

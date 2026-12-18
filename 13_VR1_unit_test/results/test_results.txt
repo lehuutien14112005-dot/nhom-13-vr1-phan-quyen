@@ -146,10 +146,18 @@ test_wrong_password (tests.test_vr1.ServiceTests.test_wrong_password)
 TC19 | US01 | Sai mật khẩu bị từ chối và không tạo phiên. ... ok
 test_admin_creation_and_customer_scope (tests.test_web.WebTests.test_admin_creation_and_customer_scope) ... ok
 test_customer_registration_and_escaping (tests.test_web.WebTests.test_customer_registration_and_escaping) ... ok
+test_lock_revokes_session_and_unlock_requires_login (tests.test_web.WebTests.test_lock_revokes_session_and_unlock_requires_login)
+WEB07 | US05 | Khóa thu hồi phiên, mở khóa cần đăng nhập lại. ... ok
+test_logout_revokes_session (tests.test_web.WebTests.test_logout_revokes_session)
+WEB08 | US09 | Đăng xuất thu hồi phiên và xóa cookie. ... ok
 test_post_requires_csrf (tests.test_web.WebTests.test_post_requires_csrf) ... ok
+test_role_change_takes_effect_on_existing_session (tests.test_web.WebTests.test_role_change_takes_effect_on_existing_session)
+WEB06 | US04 US07 | Đổi vai trò có hiệu lực với phiên đang đăng nhập. ... ok
 test_staff_cannot_open_admin_page (tests.test_web.WebTests.test_staff_cannot_open_admin_page) ... ok
+test_staff_contract_and_customer_ownership (tests.test_web.WebTests.test_staff_contract_and_customer_ownership)
+WEB05 | US07 US12 | Staff lập hợp đồng; Customer chỉ xem hợp đồng của mình. ... ok
 
 ----------------------------------------------------------------------
-Ran 77 tests in 3.475s
+Ran 81 tests in 8.390s
 
 OK

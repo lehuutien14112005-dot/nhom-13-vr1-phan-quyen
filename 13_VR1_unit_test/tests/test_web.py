@@ -48,6 +48,11 @@ class WebTests(unittest.TestCase):
         self.assertEqual(status, 303)
         return headers['Set-Cookie'].split(';', 1)[0]
 
+    def csrf(self, cookie, path='/users'):
+        status, _, body = self.request('GET', path, cookie=cookie)
+        self.assertEqual(status, 200)
+        return re.search(r'name="csrf" value="([a-f0-9]+)"', body).group(1)
+
     def test_customer_registration_and_escaping(self):
         status, _, _ = self.request('POST', '/register', {
             'full_name': '<script>alert(1)</script>', 'email': 'new@example.com',
@@ -83,3 +88,69 @@ class WebTests(unittest.TestCase):
         customer_cookie = self.login('customer')
         self.assertEqual(self.request('GET', '/profile', cookie=customer_cookie)[0], 200)
         self.assertEqual(self.request('GET', '/users', cookie=customer_cookie)[0], 403)
+        status, _, _ = self.request('POST', '/user-new', {
+            'csrf': self.csrf(customer_cookie, '/profile'), 'full_name': 'Unauthorized',
+            'email': 'blocked@example.com', 'password': 'Password1', 'role_id': '1'}, customer_cookie)
+        self.assertEqual(status, 403)
+
+    def test_staff_contract_and_customer_ownership(self):
+        """WEB05 | US07 US12 | Staff lập hợp đồng; Customer chỉ xem hợp đồng của mình."""
+        staff = self.login('staff')
+        self.assertEqual(self.request('GET', '/vehicles', cookie=staff)[0], 200)
+        self.assertEqual(self.request('GET', '/customers', cookie=staff)[0], 200)
+        self.assertEqual(self.request('GET', '/reports', cookie=staff)[0], 200)
+        self.assertEqual(self.request('GET', '/reports-all', cookie=staff)[0], 403)
+        self.assertEqual(self.request('GET', '/contract-new', cookie=staff)[0], 200)
+        status, _, _ = self.request('POST', '/contract-new', {
+            'csrf': self.csrf(staff, '/contract-new'), 'customer_id': '3',
+            'description': 'Thuê xe thử nghiệm'}, staff)
+        self.assertEqual(status, 303)
+        status, _, _ = self.request('POST', '/register', {
+            'full_name': 'Khách khác', 'email': 'other@example.com',
+            'password': 'Password1', 'confirmation': 'Password1'})
+        self.assertEqual(status, 303)
+        status, _, _ = self.request('POST', '/contract-new', {
+            'csrf': self.csrf(staff, '/contract-new'), 'customer_id': '4',
+            'description': 'Hợp đồng của khách khác'}, staff)
+        self.assertEqual(status, 303)
+        customer = self.login('customer')
+        status, _, body = self.request('GET', '/contracts?owner_id=2', cookie=customer)
+        self.assertEqual(status, 200)
+        self.assertIn('Thuê xe thử nghiệm', body)
+        self.assertNotIn('Hợp đồng của khách khác', body)
+        self.assertEqual(self.request('GET', '/contract-new', cookie=customer)[0], 403)
+
+    def test_role_change_takes_effect_on_existing_session(self):
+        """WEB06 | US04 US07 | Đổi vai trò có hiệu lực với phiên đang đăng nhập."""
+        admin, staff = self.login('admin'), self.login('staff')
+        self.assertEqual(self.request('GET', '/vehicles', cookie=staff)[0], 200)
+        status, _, _ = self.request('POST', '/access', {
+            'csrf': self.csrf(admin), 'user_id': '2', 'role_id': '3'}, admin)
+        self.assertEqual(status, 303)
+        self.assertEqual(self.request('GET', '/vehicles', cookie=staff)[0], 403)
+        self.assertEqual(self.request('GET', '/catalog', cookie=staff)[0], 200)
+
+    def test_lock_revokes_session_and_unlock_requires_login(self):
+        """WEB07 | US05 | Khóa thu hồi phiên, mở khóa cần đăng nhập lại."""
+        admin, staff = self.login('admin'), self.login('staff')
+        status, _, _ = self.request('POST', '/access', {
+            'csrf': self.csrf(admin), 'user_id': '2', 'is_active': '0'}, admin)
+        self.assertEqual(status, 303)
+        self.assertEqual(self.request('GET', '/', cookie=staff)[0], 403)
+        self.assertEqual(self.request('POST', '/login', {
+            'email': 'staff@example.com', 'password': 'Password1'})[0], 400)
+        status, _, _ = self.request('POST', '/access', {
+            'csrf': self.csrf(admin), 'user_id': '2', 'is_active': '1'}, admin)
+        self.assertEqual(status, 303)
+        self.assertEqual(self.request('GET', '/', cookie=staff)[0], 403)
+        self.assertEqual(self.request('POST', '/login', {
+            'email': 'staff@example.com', 'password': 'Password1'})[0], 303)
+
+    def test_logout_revokes_session(self):
+        """WEB08 | US09 | Đăng xuất thu hồi phiên và xóa cookie."""
+        customer = self.login('customer')
+        status, headers, _ = self.request('POST', '/logout', {
+            'csrf': self.csrf(customer, '/logout')}, customer)
+        self.assertEqual(status, 303)
+        self.assertIn('Max-Age=0', headers['Set-Cookie'])
+        self.assertEqual(self.request('GET', '/profile', cookie=customer)[0], 403)

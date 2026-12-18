@@ -8,6 +8,9 @@ import time
 import unittest
 
 ROOT = Path(__file__).resolve().parent
+SOURCE = ROOT.parent / '02_Source_Code'
+if SOURCE.is_dir():
+    sys.path.insert(0, str(SOURCE))
 
 
 class RecordedResult(unittest.TextTestResult):

@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-10T20:21:50.948010+07:00",
-  "python": "3.12.16",
-  "platform": "macOS-15.7.3-arm64-arm-64bit",
+  "generated_at": "2026-12-18T23:52:14.414869+07:00",
+  "python": "3.14.2",
+  "platform": "macOS-15.7.3-arm64-arm-64bit-Mach-O",
   "command": "python3 run_tests.py",
-  "total": 77,
+  "total": 81,
   "failures": 0,
   "errors": 0,
   "skipped": 0,
   "successful": true,
-  "duration_seconds": 3.504,
+  "duration_seconds": 8.417,
   "cases": [
     {
       "test": "tests.test_vr1.InputTests.test_confirmation_mismatch",
@@ -461,14 +461,38 @@
       "detail": ""
     },
     {
+      "test": "tests.test_web.WebTests.test_lock_revokes_session_and_unlock_requires_login",
+      "description": "WEB07 | US05 | Khóa thu hồi phiên, mở khóa cần đăng nhập lại.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_web.WebTests.test_logout_revokes_session",
+      "description": "WEB08 | US09 | Đăng xuất thu hồi phiên và xóa cookie.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
       "test": "tests.test_web.WebTests.test_post_requires_csrf",
       "description": "",
       "status": "PASS",
       "detail": ""
     },
     {
+      "test": "tests.test_web.WebTests.test_role_change_takes_effect_on_existing_session",
+      "description": "WEB06 | US04 US07 | Đổi vai trò có hiệu lực với phiên đang đăng nhập.",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
       "test": "tests.test_web.WebTests.test_staff_cannot_open_admin_page",
       "description": "",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tests.test_web.WebTests.test_staff_contract_and_customer_ownership",
+      "description": "WEB05 | US07 US12 | Staff lập hợp đồng; Customer chỉ xem hợp đồng của mình.",
       "status": "PASS",
       "detail": ""
     }
