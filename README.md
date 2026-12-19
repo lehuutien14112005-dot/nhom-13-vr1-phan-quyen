@@ -29,7 +29,7 @@ Lệnh cập nhật `results/test_results.txt`, `results/test_results.json` và 
 
 ## Trình bày nhanh
 
-Đăng nhập Admin để quản lý tài khoản; đăng nhập Staff để xem xe, khách hàng, lập hợp đồng và thử mở `/users` để thấy lỗi 403; đăng nhập Customer để xem hồ sơ và hợp đồng của mình. Chạy kiểm thử để xem kết quả thực tế. Tỷ lệ đóng góp cuối kỳ do Lê Hữu Tiến cung cấp nằm trong `04_Release_Notes/Release_Notes.md`; chi tiết công việc của hai người tham gia cần bổ sung.
+Đăng nhập Admin để quản lý tài khoản; đăng nhập Staff để xem xe, khách hàng, lập hợp đồng và thử mở `/users` để thấy lỗi 403; đăng nhập Customer để xem hồ sơ và hợp đồng của mình. Chạy kiểm thử để xem kết quả thực tế. Tỷ lệ và phần việc cuối kỳ do Lê Hữu Tiến cung cấp nằm trong `04_Release_Notes/Release_Notes.md`.
 
 ## Giao diện AutoFleet VR1
 
