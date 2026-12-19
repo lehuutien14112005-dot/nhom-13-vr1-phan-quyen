@@ -1,8 +1,4 @@
 .DS_Store
 __pycache__/
-*.py[cod]
-13_VR1_unit_test/data/
-.venv/
-AGENTS.md
-*.zip
-/bao_cao_cuoi_ky_anh/
+*.pyc
+02_Source_Code/data/

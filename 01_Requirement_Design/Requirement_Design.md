@@ -2,7 +2,7 @@
 
 ## 1. Phạm vi và nguồn kế thừa
 
-Tài liệu này nối bản phân tích và thiết kế giữa kỳ `13_VR1_requirement_design.docx` với mã nguồn cuối kỳ. VR1 quản lý tài khoản, vai trò, phiên đăng nhập và kiểm soát truy cập của hệ thống cho thuê xe. Admin quản lý tài khoản, Staff vận hành trong phạm vi được cấp, Customer tự đăng ký và chỉ xem dữ liệu liên kết với tài khoản của mình. Các quyền dành cho phân hệ xe, giá, voucher, phụ tùng và cấu hình vẫn có trong danh mục để các phân hệ tương ứng tích hợp sau.
+Tài liệu này tóm tắt thiết kế VR1 trong báo cáo cuối kỳ `13_VR1_Bao_cao_cuoi_ky.docx` và đối chiếu với mã nguồn. VR1 quản lý tài khoản, vai trò, phiên đăng nhập và kiểm soát truy cập của hệ thống cho thuê xe. Admin quản lý tài khoản, Staff vận hành trong phạm vi được cấp, Customer tự đăng ký và chỉ xem dữ liệu liên kết với tài khoản của mình. Các quyền dành cho phân hệ xe, giá, voucher, phụ tùng và cấu hình vẫn có trong danh mục để các phân hệ tương ứng tích hợp sau.
 
 ## 2. User Story và tiêu chí kiểm chứng
 
@@ -81,8 +81,8 @@ erDiagram
     Vehicles { int id_vehicle PK string model }
 ```
 
-`schema.sql` là lược đồ SQLite chạy thực tế. `13_VR1_requirement_design.docx` giữ thiết kế MySQL giữa kỳ. Khác biệt chủ yếu là kiểu dữ liệu, cú pháp SQL và khóa `permission_code` của bảng Permissions trong bản thực hành. Ràng buộc UNIQUE của `Users.username` xử lý đăng ký trùng email kể cả khi hai yêu cầu đến đồng thời. Kiểm tra Admin cuối cùng chạy trong giao dịch `BEGIN IMMEDIATE`.
+`../02_Source_Code/schema.sql` là lược đồ SQLite chạy thực tế. Báo cáo Word giữ thiết kế MySQL giữa kỳ để đối chiếu với bản thực hành SQLite. Khác biệt chủ yếu là kiểu dữ liệu, cú pháp SQL và khóa `permission_code` của bảng Permissions trong bản thực hành. Ràng buộc UNIQUE của `Users.username` xử lý đăng ký trùng email kể cả khi hai yêu cầu đến đồng thời. Kiểm tra Admin cuối cùng chạy trong giao dịch `BEGIN IMMEDIATE`.
 
 ## 6. Truy vết kiểm thử
 
-Bộ 73 ca gốc `tests/test_vr1.py` liên kết mã TC01–TC73 với US01–US12. Tám ca HTTP trong `tests/test_web.py` kiểm tra đăng ký, truy cập trực tiếp URL, CSRF, tạo tài khoản, lập hợp đồng đúng phạm vi, đổi vai trò, khóa/mở khóa và đăng xuất. Đây là kiểm thử tích hợp giao diện, lớp nghiệp vụ và SQLite; `InputTests` mới là kiểm thử đơn vị thuần của các hàm đầu vào. Kết quả chạy thực tế được lưu trong `results/test_results.json` và `results/test_results.txt`.
+Bộ 73 ca gốc `../03_Unit_Test/tests/test_vr1.py` liên kết mã TC01–TC73 với US01–US12. Tám ca HTTP trong `../03_Unit_Test/tests/test_web.py` kiểm tra đăng ký, truy cập trực tiếp URL, CSRF, tạo tài khoản, lập hợp đồng đúng phạm vi, đổi vai trò, khóa/mở khóa và đăng xuất. Đây là kiểm thử tích hợp giao diện, lớp nghiệp vụ và SQLite; `InputTests` mới là kiểm thử đơn vị thuần của các hàm đầu vào. Kết quả chạy thực tế được lưu trong `../03_Unit_Test/results/test_results.json` và `../03_Unit_Test/results/test_results.txt`.

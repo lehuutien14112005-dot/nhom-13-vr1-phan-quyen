@@ -67,6 +67,7 @@ class WebTests(unittest.TestCase):
         status, _, body = self.request('GET', '/users', cookie=self.login('staff'))
         self.assertEqual(status, 403)
         self.assertIn('Không có quyền', body)
+        self.assertIn('403', body)
 
     def test_post_requires_csrf(self):
         cookie = self.login('admin')
@@ -80,6 +81,12 @@ class WebTests(unittest.TestCase):
         cookie = self.login('admin')
         status, _, body = self.request('GET', '/users', cookie=cookie)
         self.assertEqual(status, 200)
+        self.assertIn('AutoFleet', body)
+        self.assertIn('Ma trận quyền', body)
+        self.assertEqual(self.request('GET', '/matrix', cookie=cookie)[0], 200)
+        filtered = self.request('GET', '/users?role=2', cookie=cookie)[2]
+        self.assertIn('staff@example.com', filtered)
+        self.assertNotIn('customer@example.com', filtered)
         csrf = re.search(r'name="csrf" value="([a-f0-9]+)"', body).group(1)
         status, _, _ = self.request('POST', '/user-new', {
             'csrf': csrf, 'full_name': 'New Staff', 'email': 'new@example.com',
@@ -88,6 +95,7 @@ class WebTests(unittest.TestCase):
         customer_cookie = self.login('customer')
         self.assertEqual(self.request('GET', '/profile', cookie=customer_cookie)[0], 200)
         self.assertEqual(self.request('GET', '/users', cookie=customer_cookie)[0], 403)
+        self.assertEqual(self.request('GET', '/matrix', cookie=customer_cookie)[0], 403)
         status, _, _ = self.request('POST', '/user-new', {
             'csrf': self.csrf(customer_cookie, '/profile'), 'full_name': 'Unauthorized',
             'email': 'blocked@example.com', 'password': 'Password1', 'role_id': '1'}, customer_cookie)

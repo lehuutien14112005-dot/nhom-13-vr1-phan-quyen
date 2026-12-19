@@ -22,14 +22,18 @@ Các dữ liệu xe, báo cáo và hợp đồng chi tiết do phân hệ khác 
 ## Cài đặt và chạy
 
 1. Cài Python 3.10 trở lên. Không cần cài thư viện ngoài.
-2. Mở Terminal tại thư mục `13_VR1_unit_test`.
+2. Mở Terminal tại thư mục `02_Source_Code`.
 3. Chạy `python3 web.py --init-admin`. Nhập email, họ tên và mật khẩu ít nhất 8 ký tự cho Admin đầu tiên. Mỗi CSDL chỉ cho phép bước này một lần.
 4. Chạy `python3 web.py` rồi mở `http://127.0.0.1:8000`.
 5. Đăng nhập bằng Admin vừa tạo. Dùng giao diện để tạo Staff, hoặc tự đăng ký Customer.
-6. Chạy `python3 run_tests.py` để kiểm thử và cập nhật `results/test_results.json`, `results/test_results.txt` cùng báo cáo HTML.
+6. Mở Terminal khác tại `03_Unit_Test`, chạy `python3 run_tests.py` để kiểm thử và cập nhật `results/test_results.json`, `results/test_results.txt` cùng báo cáo HTML.
 
-Trên Windows, dùng `py` thay `python3`. Dữ liệu chạy thật được lưu trong `13_VR1_unit_test/data/vr1.sqlite3`. Để trình bày nhanh không tạo dữ liệu lâu dài, chạy `python3 demo.py`.
+Trên Windows, dùng `py` thay `python3`. Dữ liệu chạy thật được lưu trong `02_Source_Code/data/vr1.sqlite3`. Để trình bày nhanh không tạo dữ liệu lâu dài, chạy `python3 demo.py`.
 
 ## Kết quả và việc cần xác nhận
 
-Lần kiểm thử mới nhất trên máy ghi nhận **81 test methods, 0 failure, 0 error** gồm 73 ca nghiệp vụ/đầu vào và 8 ca HTTP. Thời điểm, môi trường và kết quả từng ca nằm trong `results/test_results.json`. Nhóm cần xác nhận tỷ lệ đóng góp cuối kỳ và trưởng nhóm cần cập nhật link GitHub vào biểu mẫu do cô cung cấp. Việc nộp biểu mẫu là một bước riêng sau khi kiểm tra repository công khai.
+Lần kiểm thử mới nhất trên máy ghi nhận **81 test methods, 0 failure, 0 error** gồm 73 ca nghiệp vụ/đầu vào và 8 ca HTTP. Thời điểm, môi trường và kết quả từng ca nằm trong `../03_Unit_Test/results/test_results.json`. Nhóm cần xác nhận tỷ lệ đóng góp cuối kỳ và trưởng nhóm cần cập nhật link GitHub vào biểu mẫu do cô cung cấp. Việc nộp biểu mẫu là một bước riêng sau khi kiểm tra repository công khai.
+
+## Cập nhật giao diện AutoFleet VR1
+
+Bản FINAL bổ sung bố cục navy–trắng–xám, trang đăng nhập/đăng ký có thương hiệu AutoFleet, sidebar theo quyền, badge vai trò, tìm kiếm/lọc tài khoản, ma trận quyền đọc từ CSDL và trang từ chối 403. Các trang xe, khách hàng, hợp đồng chỉ minh họa kiểm soát truy cập. Không đổi lớp nghiệp vụ hoặc lược đồ SQLite.

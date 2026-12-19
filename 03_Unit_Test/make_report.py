@@ -55,11 +55,11 @@ td{{overflow-wrap:anywhere}}td:nth-child(4){{max-width:240px}}a{{color:#175a87}}
 <p>Kết quả lấy từ lệnh python3 run_tests.py. Log lưu ở results/test_results.txt, dữ liệu từng test ở results/test_results.json. Một test có thể chứa nhiều subTest cho các bộ dữ liệu. Tổng số nêu trên là số phương thức kiểm thử. Bài thực hành chưa đo phần trăm bao phủ dòng và nhánh.</p>
 <table><thead><tr><th>Mã</th><th>User Story</th><th>Điều kiện và kết quả mong đợi</th><th>Test script</th><th>Kết quả</th></tr></thead><tbody>{''.join(rows)}</tbody></table>{details}
 <h2>5 Cách chạy và trình bày bài</h2>
-<p>Mở Terminal tại thư mục chứa vr1.py và chạy lần lượt các lệnh sau. Trên Windows có thể thay python3 bằng py.</p>
-<pre>python3 --version
+<p>Mở Terminal tại 02_Source_Code để chạy demo, sau đó mở Terminal tại 03_Unit_Test để chạy kiểm thử. Trên Windows có thể thay python3 bằng py.</p>
+<pre>cd 02_Source_Code
 python3 demo.py
-python3 run_tests.py
-python3 -m unittest discover -s tests -v</pre>
+cd ../03_Unit_Test
+python3 run_tests.py</pre>
 <p>demo.py thực hiện tạo Admin, đăng ký Customer, lập và xem hợp đồng, chặn truy cập quản trị, thay vai trò và đăng xuất. Dữ liệu demo nằm trong bộ nhớ của lần chạy. run_tests.py cập nhật log, JSON và báo cáo HTML này. Mở báo cáo bằng trình duyệt và dùng chức năng in để xuất PDF.</p>
 <p>Khi trình bày, giải thích Arrange–Act–Assert bằng TC13, kiểm tra ngoại lệ bằng TC32, giá trị biên bằng TC03–TC04, đồng thời bằng TC69–TC70. Có thể chạy riêng một test như sau.</p>
 <pre>python3 -m unittest tests.test_vr1.ServiceTests.test_staff_cannot_list_accounts -v</pre>
@@ -69,5 +69,5 @@ python3 -m unittest discover -s tests -v</pre>
 <li>Python Software Foundation. unittest. <a href="https://docs.python.org/3/library/unittest.html">https://docs.python.org/3/library/unittest.html</a></li>
 <li>Python Software Foundation. sqlite3. <a href="https://docs.python.org/3/library/sqlite3.html">https://docs.python.org/3/library/sqlite3.html</a></li>
 <li>OWASP Foundation. Password Storage Cheat Sheet. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html</a></li>
-<li>Nhóm 13. Báo cáo phân tích thiết kế VR1, file 13_VR1_requirement_design.docx.</li></ol></html>'''
+<li>Nhóm 13. Báo cáo cuối kỳ VR1, file ../01_Requirement_Design/13_VR1_Bao_cao_cuoi_ky.docx.</li></ol></html>'''
     (ROOT / '13_VR1_bao_cao_unit_test.html').write_text(content, encoding='utf-8')
