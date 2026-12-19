@@ -2,7 +2,7 @@
 
 ## Thông tin nhóm và đóng góp
 
-Bảng dưới đây ghi **phân công và tỷ lệ trong báo cáo giữa kỳ**, chưa phải xác nhận đóng góp thực tế của giai đoạn cuối kỳ. Nhóm cần đối chiếu lại công việc và chốt tỷ lệ cuối kỳ trước khi nộp.
+Bảng đầu giữ nguyên phân công và tỷ lệ trong báo cáo giữa kỳ để đối chiếu. Bảng thứ hai ghi tỷ lệ tham gia bài cuối kỳ theo thông tin Lê Hữu Tiến cung cấp; chi tiết công việc cuối kỳ của hai thành viên tham gia chưa được cung cấp.
 
 | Thành viên | Công việc ghi trong báo cáo giữa kỳ | Tỷ lệ giữa kỳ |
 | --- | --- | ---: |
@@ -12,6 +12,17 @@ Bảng dưới đây ghi **phân công và tỷ lệ trong báo cáo giữa kỳ
 | Đỗ Thành Danh | CSDL, ERD, khóa, ràng buộc, kiến trúc | 5% |
 | Đăng Công Hoài Linh | Chức năng Admin | 10% |
 | Hồ Sĩ Quân | Chức năng Staff, đánh giá và báo cáo | 10% |
+
+### Tham gia bài cuối kỳ (theo thông tin Lê Hữu Tiến cung cấp)
+
+| Thành viên | Tình trạng | Tỷ lệ cuối kỳ |
+| --- | --- | ---: |
+| Nguyễn Hoàng Việt | Không tham gia bài cuối kỳ | 0% |
+| Lê Hữu Tiến | Tham gia; chi tiết công việc cần bổ sung | 80% |
+| Trương Công Hào Vấn | Không tham gia bài cuối kỳ | 0% |
+| Đỗ Thành Danh | Không tham gia bài cuối kỳ | 0% |
+| Đăng Công Hoài Linh | Tham gia; chi tiết công việc cần bổ sung | 20% |
+| Hồ Sĩ Quân | Không tham gia bài cuối kỳ | 0% |
 
 ## Phiên bản cuối kỳ
 
@@ -32,7 +43,7 @@ Trên Windows, dùng `py` thay `python3`. Dữ liệu chạy thật được lư
 
 ## Kết quả và việc cần xác nhận
 
-Lần kiểm thử mới nhất trên máy ghi nhận **81 test methods, 0 failure, 0 error** gồm 73 ca nghiệp vụ/đầu vào và 8 ca HTTP. Thời điểm, môi trường và kết quả từng ca nằm trong `../03_Unit_Test/results/test_results.json`. Nhóm cần xác nhận tỷ lệ đóng góp cuối kỳ và trưởng nhóm cần cập nhật link GitHub vào biểu mẫu do cô cung cấp. Việc nộp biểu mẫu là một bước riêng sau khi kiểm tra repository công khai.
+Lần kiểm thử mới nhất trên máy ghi nhận **81 test methods, 0 failure, 0 error** gồm 73 ca nghiệp vụ/đầu vào và 8 ca HTTP. Thời điểm, môi trường và kết quả từng ca nằm trong `../03_Unit_Test/results/test_results.json`. Trưởng nhóm cần bổ sung chi tiết công việc cuối kỳ của Tiến và Linh, đồng thời cập nhật link GitHub vào biểu mẫu do cô cung cấp. Việc nộp biểu mẫu là một bước riêng sau khi kiểm tra repository công khai.
 
 ## Cập nhật giao diện AutoFleet VR1
 
