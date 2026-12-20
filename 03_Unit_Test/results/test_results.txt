@@ -158,6 +158,6 @@ test_staff_contract_and_customer_ownership (tests.test_web.WebTests.test_staff_c
 WEB05 | US07 US12 | Staff lập hợp đồng; Customer chỉ xem hợp đồng của mình. ... ok
 
 ----------------------------------------------------------------------
-Ran 81 tests in 8.340s
+Ran 81 tests in 8.318s
 
 OK
