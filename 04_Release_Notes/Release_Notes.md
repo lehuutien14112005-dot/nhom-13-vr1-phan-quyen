@@ -2,16 +2,7 @@
 
 ## Thông tin nhóm và đóng góp
 
-Bảng đầu giữ nguyên phân công và tỷ lệ trong báo cáo giữa kỳ để đối chiếu. Bảng thứ hai ghi tỷ lệ và phần việc cuối kỳ theo thông tin Lê Hữu Tiến cung cấp.
-
-| Thành viên | Công việc ghi trong báo cáo giữa kỳ | Tỷ lệ giữa kỳ |
-| --- | --- | ---: |
-| Nguyễn Hoàng Việt | Tổng quan, phạm vi, cơ sở lý thuyết | 25% |
-| Lê Hữu Tiến | Phân tích nghiệp vụ, quyền Admin/Staff, đặc tả chức năng | 25% |
-| Trương Công Hào Vấn | UML, luồng xử lý | 25% |
-| Đỗ Thành Danh | CSDL, ERD, khóa, ràng buộc, kiến trúc | 5% |
-| Đăng Công Hoài Linh | Chức năng Admin | 10% |
-| Hồ Sĩ Quân | Chức năng Staff, đánh giá và báo cáo | 10% |
+Tỷ lệ và phần việc cuối kỳ dưới đây theo thông tin Lê Hữu Tiến cung cấp.
 
 ### Tham gia bài cuối kỳ (theo thông tin Lê Hữu Tiến cung cấp)
 
