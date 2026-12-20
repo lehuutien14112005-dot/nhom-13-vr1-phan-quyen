@@ -2,18 +2,18 @@
 
 ## Thông tin nhóm và đóng góp
 
-Tỷ lệ và phần việc cuối kỳ dưới đây theo thông tin Lê Hữu Tiến cung cấp.
+Tỷ lệ dưới đây theo phân bổ Lê Hữu Tiến cung cấp. Các việc kiểm tra trước khi nộp được phân công cho Việt, Vấn, Danh và Quân; kết quả thực hiện cần nhóm xác nhận.
 
 ### Tham gia bài cuối kỳ (theo thông tin Lê Hữu Tiến cung cấp)
 
 | Thành viên | Phần việc cuối kỳ | Tỷ lệ cuối kỳ |
 | --- | --- | ---: |
-| Nguyễn Hoàng Việt | Không tham gia bài cuối kỳ | 0% |
-| Lê Hữu Tiến | Phụ trách chính; tổng hợp và kiểm tra gói sản phẩm, quản lý bản nộp | 80% |
-| Trương Công Hào Vấn | Không tham gia bài cuối kỳ | 0% |
-| Đỗ Thành Danh | Không tham gia bài cuối kỳ | 0% |
+| Nguyễn Hoàng Việt | Được phân công tải bài về máy khác, chạy web và test | 10% |
+| Lê Hữu Tiến | Phụ trách chính; tổng hợp và kiểm tra gói sản phẩm, quản lý bản nộp | 50% |
+| Trương Công Hào Vấn | Được phân công kiểm tra ba vai trò và ghi kết quả | 10% |
+| Đỗ Thành Danh | Được phân công thử demo và kiểm tra link nộp | 5% |
 | Đăng Công Hoài Linh | Chạy web, kiểm tra ba vai trò Admin/Staff/Customer và rà soát báo cáo | 20% |
-| Hồ Sĩ Quân | Không tham gia bài cuối kỳ | 0% |
+| Hồ Sĩ Quân | Được phân công soát báo cáo | 5% |
 
 ## Phiên bản cuối kỳ
 
